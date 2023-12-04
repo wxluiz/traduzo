@@ -1,8 +1,9 @@
 from flask import Flask, request, jsonify
 from deep_translator import GoogleTranslator
 
-from controllers.admin_controller import admin_controller
 from models.language_model import LanguageModel
+from models.history_model import HistoryModel
+from controllers.admin_controller import admin_controller
 
 from os import environ
 from waitress import serve
@@ -57,13 +58,13 @@ def post_translate():
         "translated": translated,
     }
 
-    # HistoryModel(
-    #     {
-    #         "text_to_translate": text_to_translate,
-    #         "translate_from": translate_from,
-    #         "translate_to": translate_to,
-    #     }
-    # ).save()
+    HistoryModel(
+        {
+            "text_to_translate": text_to_translate,
+            "translate_from": translate_from,
+            "translate_to": translate_to,
+        }
+    ).save()
 
     return app.jinja_env.get_template("index.html").render(data)
 
@@ -88,13 +89,13 @@ def post_translate_reverse():
         "translated": text_to_translate,
     }
 
-    # HistoryModel(
-    #     {
-    #         "text_to_translate": text_to_translate,
-    #         "translate_from": translate_to,
-    #         "translate_to": translate_from,
-    #     }
-    # ).save()
+    HistoryModel(
+        {
+            "text_to_translate": text_to_translate,
+            "translate_from": translate_to,
+            "translate_to": translate_from,
+        }
+    ).save()
 
     return app.jinja_env.get_template("index.html").render(data)
 
