@@ -10,14 +10,10 @@ def test_request_history():
         "translate_to": "pt",
     }
 
+    history_data = json.loads(HistoryModel.list_as_json())
+
     assert {
-        "text_to_translate": json.loads(HistoryModel.list_as_json())[0][
-            "text_to_translate"
-        ],
-        "translate_from": json.loads(HistoryModel.list_as_json())[0][
-            "translate_from"
-        ],
-        "translate_to": json.loads(HistoryModel.list_as_json())[0][
-            "translate_to"
-        ],
+        "text_to_translate": history_data[0]["text_to_translate"],
+        "translate_from": history_data[0]["translate_from"],
+        "translate_to": history_data[0]["translate_to"],
     } == mock
