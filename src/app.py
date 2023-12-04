@@ -100,5 +100,12 @@ def post_translate_reverse():
     return app.jinja_env.get_template("index.html").render(data)
 
 
+@app.route("/history/", methods=["GET"])
+def get_history():
+    history_data = HistoryModel.list_as_json()
+
+    return jsonify({"history": history_data}), 200
+
+
 if __name__ == "__main__":
     start_server()
